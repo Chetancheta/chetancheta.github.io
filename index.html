@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHETAN ADITTYA R - Portfolio</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+    function Header() {
+      return (
+        <header className="bg-gray-800 text-white py-6 text-center">
+          <h1 className="text-4xl font-bold">CHETAN ADITTYA R</h1>
+          <p className="text-lg mt-2">AI & ML Engineer | Java Full Stack Developer</p>
+          <div className="mt-4">
+            <a href="mailto:r.chetanadittya@gmail.com" className="text-blue-300 mx-2">Email</a>
+            <a href="https://www.linkedin.com/in/chetanadittya-r" className="text-blue-300 mx-2">LinkedIn</a>
+            <a href="https://github.com/Chetancheta" className="text-blue-300 mx-2">GitHub</a>
+          </div>
+        </header>
+      );
+    }
+
+    function Project({ title, objective, technologies, features, methodology, outcomes, github }) {
+      return (
+        <div className="bg-white shadow-md rounded-lg p-6 mb-6">
+          <h2 className="text-2xl font-semibold text-gray-800">{title}</h2>
+          <h3 className="text-lg font-medium text-gray-600 mt-2">Objective</h3>
+          <p className="text-gray-700">{objective}</p>
+          <h3 className="text-lg font-medium text-gray-600 mt-4">Technologies</h3>
+          <p className="text-gray-700">{technologies}</p>
+          <h3 className="text-lg font-medium text-gray-600 mt-4">Key Features</h3>
+          <ul className="list-disc list-inside text-gray-700">
+            {features.map((feature, index) => (
+              <li key={index}>{feature}</li>
+            ))}
+          </ul>
+          <h3 className="text-lg font-medium text-gray-600 mt-4">Methodology</h3>
+          <p className="text-gray-700">{methodology}</p>
+          <h3 className="text-lg font-medium text-gray-600 mt-4">Outcomes</h3>
+          <p className="text-gray-700">{outcomes}</p>
+          {github && (
+            <div className="mt-4">
+              <a href={github} className="text-blue-500 hover:underline">View on GitHub</a>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function ErrorBoundary({ children }) {
+      const [hasError, setHasError] = useState(false);
+      if (hasError) {
+        return <h2 className="text-red-500 text-center">Something went wrong. Please check the console for details.</h2>;
+      }
+      return children;
+    }
+
+    function Portfolio() {
+      const projects = [
+        {
+          title: "Customer Churn Prediction",
+          objective: "Predict customer churn using a machine learning model based on the Telco customer dataset, analyzing factors like tenure, monthly charges, and contract type.",
+          technologies: "Python, Pandas, Scikit-learn, Matplotlib, Seaborn",
+          features: [
+            "Dataset: Telco_customer_churn.xlsx",
+            "Model: Logistic Regression",
+            "Performance: ROC AUC of 0.82",
+            "Outputs: Confusion Matrix (889 true negatives, 203 true positives), ROC Curve, Sample Predictions"
+          ],
+          methodology: "Preprocessed data by handling missing values, encoding categorical variables, and scaling features. Trained Logistic Regression model with train/test split. Evaluated using accuracy, confusion matrix, and ROC curve. Generated sample predictions saved to text file.",
+          outcomes: "Achieved reliable churn predictions to support business retention strategies.",
+          github: "https://github.com/Chetancheta/SourceHubIT_CustomerChurnPrediction"
+        },
+        {
+          title: "Titanic Survival Prediction",
+          objective: "Predict Titanic passenger survival using a machine learning model, analyzing features like age, gender, and passenger class.",
+          technologies: "Python, Pandas, Scikit-learn, Matplotlib, Seaborn",
+          features: [
+            "Validation accuracy: ~0.82 (80/20 train-test split)",
+            "Outputs: Preprocessed data, accuracy, confusion matrix, submission.csv"
+          ],
+          methodology: "Preprocessed data by imputing missing values (e.g., age), encoding categorical variables, and selecting features. Trained Random Forest classifier. Evaluated with cross-validation and accuracy metrics. Generated predictions for Kaggle submission.",
+          outcomes: "Developed a robust model for binary classification, applicable to similar problems.",
+          github: "https://github.com/Chetancheta/SourceHubIT_TitanicSurvivalPrediction"
+        },
+        {
+          title: "Drug Recommendation System using Deep Learning",
+          objective: "Develop a system to personalize healthcare by analyzing symptoms, medical records, and health data for tailored drug recommendations.",
+          technologies: "Python, TensorFlow/Keras",
+          features: [
+            "Analyzes symptoms, medical records, and health data",
+            "Generates tailored drug recommendations",
+            "Adapts to changing health conditions"
+          ],
+          methodology: "Collected and preprocessed health data. Built and trained neural network model for recommendations. Deployed for real-time use.",
+          outcomes: "Sets new standards for personalized medicine and enhances patient care.",
+          github:"https://github.com/Chetancheta/DrugRecommendationSystemUsingDeepLearning-"
+        },
+        {
+          title: "Drowsy Driver Detection",
+          objective: "Monitor drivers in real-time to detect signs of drowsiness and prevent accidents.",
+          technologies: "Python, OpenCV",
+          features: [
+            "Real-time monitoring",
+            "Analyzes eye movements and facial cues",
+            "Provides early warning system"
+          ],
+          methodology: "Captured video feed using OpenCV. Implemented face and eye detection algorithms. Analyzed closure duration and yawning to trigger alerts.",
+          outcomes: "Improves road safety by preventing fatigue-related accidents."
+        },
+        {
+          title: "Pharmacy Management System",
+          objective: "Develop a front-end for managing a pharmacy's medicine database efficiently.",
+          technologies: "HTML5, CSS3, PHP",
+          features: [
+            "User interface for database management",
+            "Ensures accurate and accessible information"
+          ],
+          methodology: "Designed UI with HTML/CSS. Integrated PHP for backend interactions. Implemented features for adding, updating, and searching medicines.",
+          outcomes: "Streamlines pharmacy operations with an intuitive interface."
+        },
+        {
+          title: "Book Recommendation System",
+          objective: "Suggest books based on user preferences and reading history using machine learning.",
+          technologies: "Python, Scikit-learn, Pandas, NumPy, Streamlit",
+          features: [
+            "Collaborative filtering and content-based algorithms",
+            "85% accuracy in personalized recommendations",
+            "Streamlit-based UI"
+          ],
+          methodology: "Preprocessed data with Pandas/NumPy. Trained recommendation model using Scikit-learn. Deployed as a web app with Streamlit.",
+          outcomes: "Enhances user experience in book discovery.",
+          github: "https://github.com/Chetancheta/Book-recommendation-system"
+        },
+        {
+          title: "Travel Planner Website",
+          objective: "Build a full-stack web application for seamless trip planning.",
+          technologies: "ReactJS, Spring Boot, MySQL",
+          features: [
+            "Intuitive UI for itineraries and bookings",
+            "Backend for data processing and authentication",
+            "Personalized recommendations and real-time insights"
+          ],
+          methodology: "Developed frontend with ReactJS components. Built backend with Spring Boot for REST APIs and user auth. Used MySQL for data storage. Integrated external APIs.",
+          outcomes: "Simplifies travel planning with enhanced user experience.",
+          github: "https://github.com/Chetancheta/TrvelPlannerFrontEnd.",
+          github: "https://github.com/Chetancheta/TravelPlannerBackEnd"
+        }
+        ];
+
+      return (
+        <ErrorBoundary>
+          <div className="min-h-screen bg-gray-100">
+            <Header />
+            <main className="max-w-4xl mx-auto py-8 px-4">
+              <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">My Projects</h2>
+              {projects.map((project, index) => (
+                <Project
+                  key={index}
+                  title={project.title}
+                  objective={project.objective}
+                  technologies={project.technologies}
+                  features={project.features}
+                  methodology={project.methodology}
+                  outcomes={project.outcomes}
+                  github={project.github}
+                />
+              ))}
+            </main>
+            <footer className="bg-gray-800 text-white text-center py-4">
+              <p>&copy; 2025 CHETAN ADITTYA R. All rights reserved.</p>
+            </footer>
+          </div>
+        </ErrorBoundary>
+      );
+    }
+
+    const root = document.getElementById('root');
+    ReactDOM.createRoot(root).render(<Portfolio />);
+  </script>
+</body>
+</html>
